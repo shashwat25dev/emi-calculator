@@ -1,37 +1,94 @@
-<<<<<<< HEAD
-# emi-calculator
-Task for Credit Samadhan
-=======
-# React + TypeScript + Vite
+# EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive EMI (Equated Monthly Instalment) Calculator built using **React, TypeScript, and Vite**. It helps users estimate their monthly loan payments, total interest payable, and overall repayment amount based on loan details.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **EMI Calculation:** Calculate monthly instalments based on loan amount, annual interest rate, and loan tenure.
+- **Loan Summary:** View the total interest payable and total repayment amount.
+- **Visual Breakdown:** Interactive pie chart showing the distribution of principal and interest.
+- **Responsive Design:** Clean and user-friendly interface for different screen sizes.
+- **Real-time Calculation:** Update loan details to calculate the corresponding EMI.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React.js, TypeScript
+- **Build Tool:** Vite
+- **Charts:** Recharts
+- **Styling:** CSS
+- **Package Manager:** npm
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+emi-calculator/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── emiCalculation.tsx
+│   │   └── emi.css
+│   ├── utils/
+│   │   └── Calculation.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
->>>>>>> d246717 (Initial Commit -- emi-calculator)
+## EMI Calculation Formula
+
+The calculator uses the standard EMI formula:
+
+\[
+EMI = \frac{P \times R \times (1+R)^N}{(1+R)^N-1}
+\]
+
+Where:
+
+- **P:** Principal loan amount
+- **R:** Monthly interest rate (annual rate divided by 12 × 100)
+- **N:** Loan tenure in months
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shashwat25dev/emi-calculator.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd emi-calculator
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal to use the application.
+
+## Future Improvements
+
+- Add support for different loan types.
+- Add an amortization schedule with monthly principal and interest breakdowns.
+- Add an option to download or export loan calculations.
+- Improve accessibility and user experience.
+
+## Author
+
+**Shashwat**
+
+GitHub: [@shashwat25dev](https://github.com/shashwat25dev)
