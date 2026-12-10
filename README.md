@@ -21,21 +21,40 @@ A responsive EMI (Equated Monthly Instalment) Calculator built using **React, Ty
 ## Project Structure
 
 ```text
-emi-calculator/
+emi-page/
+├── node_modules/
 ├── public/
 ├── src/
 │   ├── components/
-│   │   ├── emiCalculation.tsx
-│   │   └── emi.css
+│   │   ├── emi.css
+│   │   └── emiCalculation.tsx
 │   ├── utils/
 │   │   └── Calculation.ts
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
+├── .gitignore
+├── .oxlintrc.json
 ├── index.html
+├── package-lock.json
 ├── package.json
+├── README.md
+├── tsconfig.app.json
 ├── tsconfig.json
+├── tsconfig.node.json
 └── vite.config.ts
+```
+
+### Configuration Files
+
+- `package.json` – Contains project dependencies and scripts.
+- `package-lock.json` – Locks dependency versions.
+- `.oxlintrc.json` – Oxlint configuration.
+- `tsconfig.json` – Main TypeScript configuration.
+- `tsconfig.app.json` – TypeScript configuration for application code.
+- `tsconfig.node.json` – TypeScript configuration for Node.js files.
+- `vite.config.ts` – Vite configuration.
+- `.gitignore` – Specifies files and folders Git should ignore.
 ```
 
 ## EMI Calculation Formula
