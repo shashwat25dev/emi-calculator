@@ -1,6 +1,6 @@
 # EMI Calculator
 
-A responsive EMI (Equated Monthly Instalment) Calculator built using **React, TypeScript, and Vite**. It helps users estimate their monthly loan payments, total interest payable, and overall repayment amount based on loan details.
+A responsive EMI (Equated Monthly Instalment) Calculator built using **React, TypeScript, Tailwind CSS, and Vite**. It helps users estimate their monthly loan payments, total interest payable, and overall repayment amount based on loan details.
 
 ## Features
 
@@ -8,25 +8,24 @@ A responsive EMI (Equated Monthly Instalment) Calculator built using **React, Ty
 - **Loan Summary:** View the total interest payable and total repayment amount.
 - **Visual Breakdown:** Interactive pie chart showing the distribution of principal and interest.
 - **Responsive Design:** Clean and user-friendly interface for different screen sizes.
-- **Real-time Calculation:** Update loan details to calculate the corresponding EMI.
+- **Input Validation:** Validates loan amount, interest rate, and tenure.
+- **Real-time Input Updates:** Update loan details and recalculate EMI.
 
 ## Tech Stack
 
 - **Frontend:** React.js, TypeScript
+- **Styling:** Tailwind CSS
 - **Build Tool:** Vite
 - **Charts:** Recharts
-- **Styling:** CSS
 - **Package Manager:** npm
 
 ## Project Structure
 
 ```text
-emi-page/
-├── node_modules/
+emi-calculator/
 ├── public/
 ├── src/
 │   ├── components/
-│   │   ├── emi.css
 │   │   └── emiCalculation.tsx
 │   ├── utils/
 │   │   └── Calculation.ts
@@ -34,7 +33,6 @@ emi-page/
 │   ├── index.css
 │   └── main.tsx
 ├── .gitignore
-├── .oxlintrc.json
 ├── index.html
 ├── package-lock.json
 ├── package.json
@@ -45,17 +43,15 @@ emi-page/
 └── vite.config.ts
 ```
 
-### Configuration Files
+## Configuration Files
 
 - `package.json` – Contains project dependencies and scripts.
 - `package-lock.json` – Locks dependency versions.
-- `.oxlintrc.json` – Oxlint configuration.
 - `tsconfig.json` – Main TypeScript configuration.
 - `tsconfig.app.json` – TypeScript configuration for application code.
 - `tsconfig.node.json` – TypeScript configuration for Node.js files.
 - `vite.config.ts` – Vite configuration.
-- `.gitignore` – Specifies files and folders Git should ignore.npm u
-```
+- `.gitignore` – Specifies files and folders Git should ignore.
 
 ## EMI Calculation Formula
 
