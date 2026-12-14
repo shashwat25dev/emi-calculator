@@ -11,8 +11,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import "./emi.css";
-
 type FieldErrors = {
   principal?: string;
   annualRate?: string;
@@ -20,15 +18,12 @@ type FieldErrors = {
 };
 
 function EMICalculator() {
-  // Input states (strings allow us to detect empty fields)
   const [principal, setPrincipal] = useState("500000");
   const [annualRate, setAnnualRate] = useState("8.5");
   const [tenureYears, setTenureYears] = useState("5");
 
-  // Validation errors
   const [errors, setErrors] = useState<FieldErrors>({});
 
-  // Result states
   const [emi, setEmi] = useState<number | null>(null);
   const [totalInterest, setTotalInterest] = useState(0);
   const [totalPayment, setTotalPayment] = useState(0);
@@ -81,9 +76,7 @@ function EMICalculator() {
 
   // Calculate EMI
   const handleCalculate = () => {
-    if (!validateInputs()) {
-      return;
-    }
+    if (!validateInputs()) return;
 
     const p = Number(principal);
     const rate = Number(annualRate);
@@ -105,28 +98,52 @@ function EMICalculator() {
     ]);
   };
 
-  return (
-    <div className="calculator">
-      <h1>EMI Calculator</h1>
+  // Common input styling
+  const inputClasses =
+    "w-full rounded-lg border border-[#d5e0e3] bg-[#f8fafb] px-[14px] py-[13px] text-base text-[#172b3a] outline-none focus:border-[#159b83] focus:ring-[3px] focus:ring-[#159b83]/10";
 
-      <p className="calculator-subtitle">
+  // Common card styling
+  const cardClasses =
+    "min-w-0 rounded-2xl border border-[#e3ebed] bg-white p-[22px] min-[769px]:p-[30px] shadow-[0_5px_20px_rgba(20,50,65,0.06)]";
+
+  return (
+    <div className="min-h-screen bg-[#f4f7f8] px-[15px] py-[25px] text-[#172b3a] min-[769px]:px-[7%] min-[769px]:py-[45px]">
+
+      {/* Page Heading */}
+      <h1 className="mb-2 text-center text-[32px] font-bold text-[#123047]">
+        EMI Calculator
+      </h1>
+
+      <p className="mb-[35px] text-center text-[15px] text-[#71818a]">
         Calculate your monthly loan payments with ease.
       </p>
 
-      <div className="calculator-layout">
+      {/* Main Layout */}
+      <div className="mx-auto grid max-w-[1150px] grid-cols-1 items-stretch gap-7 min-[769px]:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
 
         {/* INPUT SECTION */}
-        <div className="input-section">
-          <h2>Loan Details</h2>
+        <div className={cardClasses}>
 
-          <div className="input-group">
-            <label htmlFor="principal">Loan Amount (₹)</label>
+          <h2 className="mb-[25px] text-[21px] font-bold text-[#123047]">
+            Loan Details
+          </h2>
+
+          {/* Loan Amount */}
+          <div className="mb-[22px]">
+            <label
+              htmlFor="principal"
+              className="mb-[9px] block text-sm font-semibold text-[#425563]"
+            >
+              Loan Amount (₹)
+            </label>
+
             <input
               id="principal"
               type="number"
               min="0.01"
               value={principal}
               aria-invalid={!!errors.principal}
+              className={inputClasses}
               onChange={(e) => {
                 setPrincipal(e.target.value);
                 setErrors((prev) => ({
@@ -135,17 +152,23 @@ function EMICalculator() {
                 }));
               }}
             />
+
             {errors.principal && (
-              <p className="error-message" role="alert">
+              <p className="mt-2 text-sm text-red-600" role="alert">
                 {errors.principal}
               </p>
             )}
           </div>
 
-          <div className="input-group">
-            <label htmlFor="interest">
+          {/* Interest Rate */}
+          <div className="mb-[22px]">
+            <label
+              htmlFor="interest"
+              className="mb-[9px] block text-sm font-semibold text-[#425563]"
+            >
               Annual Interest Rate (%)
             </label>
+
             <input
               id="interest"
               type="number"
@@ -153,6 +176,7 @@ function EMICalculator() {
               step="0.1"
               value={annualRate}
               aria-invalid={!!errors.annualRate}
+              className={inputClasses}
               onChange={(e) => {
                 setAnnualRate(e.target.value);
                 setErrors((prev) => ({
@@ -161,15 +185,23 @@ function EMICalculator() {
                 }));
               }}
             />
+
             {errors.annualRate && (
-              <p className="error-message" role="alert">
+              <p className="mt-2 text-sm text-red-600" role="alert">
                 {errors.annualRate}
               </p>
             )}
           </div>
 
-          <div className="input-group">
-            <label htmlFor="tenure">Loan Tenure (Years)</label>
+          {/* Loan Tenure */}
+          <div className="mb-[22px]">
+            <label
+              htmlFor="tenure"
+              className="mb-[9px] block text-sm font-semibold text-[#425563]"
+            >
+              Loan Tenure (Years)
+            </label>
+
             <input
               id="tenure"
               type="number"
@@ -177,6 +209,7 @@ function EMICalculator() {
               step="any"
               value={tenureYears}
               aria-invalid={!!errors.tenureYears}
+              className={inputClasses}
               onChange={(e) => {
                 setTenureYears(e.target.value);
                 setErrors((prev) => ({
@@ -185,51 +218,81 @@ function EMICalculator() {
                 }));
               }}
             />
+
             {errors.tenureYears && (
-              <p className="error-message" role="alert">
+              <p className="mt-2 text-sm text-red-600" role="alert">
                 {errors.tenureYears}
               </p>
             )}
           </div>
 
+          {/* Calculate Button */}
           <button
-            className="calculate-btn"
             onClick={handleCalculate}
+            className="w-full cursor-pointer rounded-lg border-0 bg-[#087f6b] p-[14px] text-base font-semibold text-white transition-colors duration-200 hover:bg-[#066957]"
           >
             Calculate EMI
           </button>
         </div>
 
         {/* RESULT SECTION */}
-        <div className="result-section">
+        <div
+          className={`${cardClasses} flex flex-col overflow-hidden`}
+        >
           {emi !== null ? (
             <>
-              <div className="result">
-                <p>Monthly EMI</p>
-                <h2>{formatCurrency(emi)}</h2>
+              {/* Monthly EMI */}
+              <div className="mb-[22px] rounded-xl border border-[#d4eee5] bg-[#eaf6f2] p-[22px] text-center">
+                <p className="mb-2 text-sm text-[#526b67]">
+                  Monthly EMI
+                </p>
+
+                <h2 className="m-0 break-words text-[30px] font-bold text-[#087f6b]">
+                  {formatCurrency(emi)}
+                </h2>
               </div>
 
-              <div className="summary">
-                <div className="summary-card">
-                  <p>Principal Amount</p>
-                  <h3>{formatCurrency(Number(principal))}</h3>
+              {/* Financial Summary */}
+              <div className="mb-5 grid grid-cols-2 gap-[14px] max-[420px]:grid-cols-1">
+
+                <div className="min-w-0 rounded-[10px] border border-[#e5edef] bg-[#f6f9fa] p-[17px]">
+                  <p className="mb-2 text-[13px] text-[#657782]">
+                    Principal Amount
+                  </p>
+
+                  <h3 className="m-0 break-words text-lg font-bold text-[#18394b]">
+                    {formatCurrency(Number(principal))}
+                  </h3>
                 </div>
 
-                <div className="summary-card">
-                  <p>Total Interest</p>
-                  <h3>{formatCurrency(totalInterest)}</h3>
+                <div className="min-w-0 rounded-[10px] border border-[#e5edef] bg-[#f6f9fa] p-[17px]">
+                  <p className="mb-2 text-[13px] text-[#657782]">
+                    Total Interest
+                  </p>
+
+                  <h3 className="m-0 break-words text-lg font-bold text-[#18394b]">
+                    {formatCurrency(totalInterest)}
+                  </h3>
                 </div>
 
-                <div className="summary-card">
-                  <p>Total Payment</p>
-                  <h3>{formatCurrency(totalPayment)}</h3>
+                <div className="col-span-full min-w-0 rounded-[10px] border border-[#e5edef] bg-[#f6f9fa] p-[17px] max-[420px]:col-span-auto">
+                  <p className="mb-2 text-[13px] text-[#657782]">
+                    Total Payment
+                  </p>
+
+                  <h3 className="m-0 break-words text-lg font-bold text-[#18394b]">
+                    {formatCurrency(totalPayment)}
+                  </h3>
                 </div>
               </div>
 
-              <div className="chart-container">
-                <h2>Principal vs Interest</h2>
+              {/* Pie Chart */}
+              <div className="mt-5 w-full min-w-0 overflow-hidden">
+                <h2 className="mb-[10px] text-[21px] font-bold text-[#123047]">
+                  Principal vs Interest
+                </h2>
 
-                <div className="chart">
+                <div className="relative h-[250px] w-full min-w-0 min-[421px]:h-[280px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
@@ -261,11 +324,15 @@ function EMICalculator() {
               </div>
             </>
           ) : (
-            <div className="empty-result">
-              <h2>Your EMI Breakdown</h2>
-              <p>
-                Enter your loan details and click
-                Calculate EMI to see your results.
+            /* Empty Result */
+            <div className="rounded-[10px] bg-[#f8fafb] px-[15px] py-[55px] text-center text-[#71818a]">
+              <h2 className="mb-3 text-[21px] font-bold text-[#123047]">
+                Your EMI Breakdown
+              </h2>
+
+              <p className="leading-[1.6]">
+                Enter your loan details and click Calculate EMI to see
+                your results.
               </p>
             </div>
           )}
