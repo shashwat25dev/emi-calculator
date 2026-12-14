@@ -54,7 +54,7 @@ emi-page/
 - `tsconfig.app.json` – TypeScript configuration for application code.
 - `tsconfig.node.json` – TypeScript configuration for Node.js files.
 - `vite.config.ts` – Vite configuration.
-- `.gitignore` – Specifies files and folders Git should ignore.
+- `.gitignore` – Specifies files and folders Git should ignore.npm u
 ```
 
 ## EMI Calculation Formula

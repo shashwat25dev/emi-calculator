@@ -13,16 +13,25 @@ import {
 
 import "./emi.css";
 
+type FieldErrors = {
+  principal?: string;
+  annualRate?: string;
+  tenureYears?: string;
+};
+
 function EMICalculator() {
-  // Input states
-  const [principal, setPrincipal] = useState<number>(500000);
-  const [annualRate, setAnnualRate] = useState<number>(8.5);
-  const [tenureYears, setTenureYears] = useState<number>(5);
+  // Input states (strings allow us to detect empty fields)
+  const [principal, setPrincipal] = useState("500000");
+  const [annualRate, setAnnualRate] = useState("8.5");
+  const [tenureYears, setTenureYears] = useState("5");
+
+  // Validation errors
+  const [errors, setErrors] = useState<FieldErrors>({});
 
   // Result states
   const [emi, setEmi] = useState<number | null>(null);
-  const [totalInterest, setTotalInterest] = useState<number>(0);
-  const [totalPayment, setTotalPayment] = useState<number>(0);
+  const [totalInterest, setTotalInterest] = useState(0);
+  const [totalPayment, setTotalPayment] = useState(0);
 
   const [chartData, setChartData] = useState([
     { name: "Principal", amount: 0 },
@@ -37,36 +46,61 @@ function EMICalculator() {
     })}`;
   };
 
+  // Validate inputs
+  const validateInputs = (): boolean => {
+    const newErrors: FieldErrors = {};
+
+    if (principal.trim() === "") {
+      newErrors.principal = "Loan amount is required";
+    } else if (!Number.isFinite(Number(principal))) {
+      newErrors.principal = "Enter a valid loan amount";
+    } else if (Number(principal) <= 0) {
+      newErrors.principal = "Loan amount must be greater than 0";
+    }
+
+    if (annualRate.trim() === "") {
+      newErrors.annualRate = "Interest rate is required";
+    } else if (!Number.isFinite(Number(annualRate))) {
+      newErrors.annualRate = "Enter a valid interest rate";
+    } else if (Number(annualRate) < 0) {
+      newErrors.annualRate = "Interest rate cannot be negative";
+    }
+
+    if (tenureYears.trim() === "") {
+      newErrors.tenureYears = "Loan tenure is required";
+    } else if (!Number.isFinite(Number(tenureYears))) {
+      newErrors.tenureYears = "Enter a valid tenure";
+    } else if (Number(tenureYears) <= 0) {
+      newErrors.tenureYears = "Tenure must be greater than 0";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
   // Calculate EMI
   const handleCalculate = () => {
-    if (
-      !Number.isFinite(principal) ||
-      !Number.isFinite(annualRate) ||
-      !Number.isFinite(tenureYears) ||
-      principal <= 0 ||
-      annualRate < 0 ||
-      tenureYears <= 0
-    ) {
-      alert("Please enter valid loan details");
+    if (!validateInputs()) {
       return;
     }
 
-    const result = calculateEMI(
-      principal,
-      annualRate,
-      tenureYears
-    );
+    const p = Number(principal);
+    const rate = Number(annualRate);
+    const years = Number(tenureYears);
 
-    const totalMonths = tenureYears * 12;
+    const result = calculateEMI(p, rate, years);
+
+    const totalMonths = years * 12;
     const payment = result * totalMonths;
-    const interest = payment - principal;
+    const interest = payment - p;
 
     setEmi(result);
     setTotalInterest(interest);
     setTotalPayment(payment);
 
     setChartData([
-      { name: "Principal", amount: principal },
+      { name: "Principal", amount: p },
       { name: "Interest", amount: interest },
     ]);
   };
@@ -81,7 +115,7 @@ function EMICalculator() {
 
       <div className="calculator-layout">
 
-        {/* LEFT SECTION - INPUTS */}
+        {/* INPUT SECTION */}
         <div className="input-section">
           <h2>Loan Details</h2>
 
@@ -90,12 +124,22 @@ function EMICalculator() {
             <input
               id="principal"
               type="number"
-              min="1"
+              min="0.01"
               value={principal}
-              onChange={(e) =>
-                setPrincipal(Number(e.target.value))
-              }
+              aria-invalid={!!errors.principal}
+              onChange={(e) => {
+                setPrincipal(e.target.value);
+                setErrors((prev) => ({
+                  ...prev,
+                  principal: undefined,
+                }));
+              }}
             />
+            {errors.principal && (
+              <p className="error-message" role="alert">
+                {errors.principal}
+              </p>
+            )}
           </div>
 
           <div className="input-group">
@@ -108,10 +152,20 @@ function EMICalculator() {
               min="0"
               step="0.1"
               value={annualRate}
-              onChange={(e) =>
-                setAnnualRate(Number(e.target.value))
-              }
+              aria-invalid={!!errors.annualRate}
+              onChange={(e) => {
+                setAnnualRate(e.target.value);
+                setErrors((prev) => ({
+                  ...prev,
+                  annualRate: undefined,
+                }));
+              }}
             />
+            {errors.annualRate && (
+              <p className="error-message" role="alert">
+                {errors.annualRate}
+              </p>
+            )}
           </div>
 
           <div className="input-group">
@@ -119,12 +173,23 @@ function EMICalculator() {
             <input
               id="tenure"
               type="number"
-              min="1"
+              min="0.01"
+              step="any"
               value={tenureYears}
-              onChange={(e) =>
-                setTenureYears(Number(e.target.value))
-              }
+              aria-invalid={!!errors.tenureYears}
+              onChange={(e) => {
+                setTenureYears(e.target.value);
+                setErrors((prev) => ({
+                  ...prev,
+                  tenureYears: undefined,
+                }));
+              }}
             />
+            {errors.tenureYears && (
+              <p className="error-message" role="alert">
+                {errors.tenureYears}
+              </p>
+            )}
           </div>
 
           <button
@@ -135,21 +200,19 @@ function EMICalculator() {
           </button>
         </div>
 
-        {/* RIGHT SECTION - RESULTS */}
+        {/* RESULT SECTION */}
         <div className="result-section">
           {emi !== null ? (
             <>
-              {/* Monthly EMI */}
               <div className="result">
                 <p>Monthly EMI</p>
                 <h2>{formatCurrency(emi)}</h2>
               </div>
 
-              {/* Financial Summary */}
               <div className="summary">
                 <div className="summary-card">
                   <p>Principal Amount</p>
-                  <h3>{formatCurrency(principal)}</h3>
+                  <h3>{formatCurrency(Number(principal))}</h3>
                 </div>
 
                 <div className="summary-card">
@@ -163,15 +226,11 @@ function EMICalculator() {
                 </div>
               </div>
 
-              {/* Pie Chart */}
               <div className="chart-container">
                 <h2>Principal vs Interest</h2>
 
                 <div className="chart">
-                  <ResponsiveContainer
-                    width="100%"
-                    height="100%"
-                  >
+                  <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
                         data={chartData}
